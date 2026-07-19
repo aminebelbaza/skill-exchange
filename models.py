@@ -6,14 +6,14 @@ from datetime import datetime
 # Association tables for the skills
 user_teach_skills = Table(
     'user_teach_skills', Base.metadata,
-    Column('user_id', Integer, ForeignKey('users.id', ondelete="CASCADE")),
-    Column('skill_id', Integer, ForeignKey('skills.id', ondelete="CASCADE"))
+    Column('user_id', Integer, ForeignKey('users.id', ondelete="CASCADE"), primary_key=True),
+    Column('skill_id', Integer, ForeignKey('skills.id', ondelete="CASCADE"), primary_key=True)
 )
 
 user_learn_skills = Table(
     'user_learn_skills', Base.metadata,
-    Column('user_id', Integer, ForeignKey('users.id', ondelete="CASCADE")),
-    Column('skill_id', Integer, ForeignKey('skills.id', ondelete="CASCADE"))
+    Column('user_id', Integer, ForeignKey('users.id', ondelete="CASCADE"), primary_key=True),
+    Column('skill_id', Integer, ForeignKey('skills.id', ondelete="CASCADE"), primary_key=True)
 )
 
 class User(Base):
