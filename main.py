@@ -27,9 +27,14 @@ models.Base.metadata.create_all(bind=engine)
 app = FastAPI()
 
 # CORS: Allow the frontend to talk to the backend
-# In development: http://localhost:5173
-# In production: your Vercel domain (set via FRONTEND_URL env var)
-allowed_origins = ["http://localhost:5173", "http://localhost:5174"]
+# Updated to include your live Vercel frontend URLs
+allowed_origins = [
+    "http://localhost:5173", 
+    "http://localhost:5174",
+    "https://skill-exchange-seven-psi.vercel.app",
+    "https://skill-exchange-u7au-j64z5pfmq-skill-exchange.vercel.app"
+]
+
 frontend_url = os.getenv("FRONTEND_URL")
 if frontend_url:
     allowed_origins.append(frontend_url)
@@ -287,5 +292,3 @@ def get_chat_history(
     ).order_by(Message.timestamp.asc()).all()
     
     return messages
-
-
