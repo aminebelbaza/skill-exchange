@@ -26,23 +26,10 @@ models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI()
 
-# CORS: Allow the frontend to talk to the backend
-# Updated to include your live Vercel frontend URLs
-allowed_origins = [
-    "http://localhost:5173", 
-    "http://localhost:5174",
-    "https://skill-exchange-seven-psi.vercel.app",
-    "https://skill-exchange-u7au-j64z5pfmq-skill-exchange.vercel.app"
-]
-
-frontend_url = os.getenv("FRONTEND_URL")
-if frontend_url:
-    allowed_origins.append(frontend_url)
-
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=allowed_origins,
-    allow_credentials=True,
+    allow_origins=["*"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
