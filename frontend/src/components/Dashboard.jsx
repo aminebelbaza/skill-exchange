@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { API_URL } from '../config';
+import { API_BASE_URL } from '../config';
 
 export default function Dashboard() {
   const [allSkills, setAllSkills] = useState([]);
@@ -12,14 +12,14 @@ export default function Dashboard() {
   // 1. Fetch all available skills when the dashboard loads
   useEffect(() => {
     // Fetch all skills
-    fetch(`${API_URL}/skills`)
+    fetch(`${API_BASE_URL}/skills`)
       .then((res) => res.json())
       .then((data) => setAllSkills(data))
       .catch((err) => console.error("Failed to fetch skills", err));
       
     // Fetch user profile info
     const token = localStorage.getItem('token');
-    fetch(`${API_URL}/users/me`, {
+    fetch(`${API_BASE_URL}/users/me`, {
       headers: { 'Authorization': `Bearer ${token}` }
     })
       .then(res => res.json())
@@ -49,7 +49,7 @@ export default function Dashboard() {
     const token = localStorage.getItem('token');
     
     try {
-      const response = await fetch(`${API_URL}/users/me/skills`, {
+      const response = await fetch(`${API_BASE_URL}/users/me/skills`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

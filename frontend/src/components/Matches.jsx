@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { API_URL, WS_URL } from '../config';
+import { API_BASE_URL, WS_URL } from '../config';
 
 export default function Matches() {
   const [matches, setMatches] = useState([]);
@@ -18,14 +18,14 @@ export default function Matches() {
 
   // 1. Fetch my own user ID and my matches on load
   useEffect(() => {
-    fetch(`${API_URL}/users/me`, {
+    fetch(`${API_BASE_URL}/users/me`, {
       headers: { 'Authorization': `Bearer ${token}` }
     })
       .then(res => res.json())
       .then(data => setMyId(data.id))
       .catch(err => console.error(err));
 
-    fetch(`${API_URL}/matches`, {
+    fetch(`${API_BASE_URL}/matches`, {
       headers: { 'Authorization': `Bearer ${token}` }
     })
       .then(res => {
@@ -62,7 +62,7 @@ export default function Matches() {
   useEffect(() => {
     if (!selectedMatch) return;
 
-    fetch(`${API_URL}/messages/${selectedMatch.user_id}`, {
+    fetch(`${API_BASE_URL}/messages/${selectedMatch.user_id}`, {
       headers: { 'Authorization': `Bearer ${token}` }
     })
       .then(res => res.json())
@@ -76,7 +76,7 @@ export default function Matches() {
     if (!newMessage.trim() || !selectedMatch) return;
 
     try {
-      const response = await fetch(`${API_URL}/messages`, {
+      const response = await fetch(`${API_BASE_URL}/messages`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
