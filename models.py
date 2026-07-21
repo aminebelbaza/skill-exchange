@@ -1,7 +1,7 @@
 from sqlalchemy import Column, Integer, String, ForeignKey, Table, Text, DateTime
 from sqlalchemy.orm import relationship
 from database import Base
-from datetime import datetime
+from datetime import datetime, timezone
 
 # Association tables for the skills
 user_teach_skills = Table(
@@ -42,7 +42,7 @@ class Message(Base):
     sender_id = Column(Integer, ForeignKey('users.id', ondelete="CASCADE"))
     receiver_id = Column(Integer, ForeignKey('users.id', ondelete="CASCADE"))
     content = Column(Text, nullable=False)
-    timestamp = Column(DateTime, default=datetime.utcnow)
+    timestamp = Column(DateTime, default=lambda: datetime.now(timezone.utc))
 
     sender = relationship("User", foreign_keys=[sender_id])
     receiver = relationship("User", foreign_keys=[receiver_id])

@@ -1,23 +1,19 @@
-from sqlalchemy import or_
-from models import User, Skill, Message
-from schemas import MessageCreate, MessageResponse
-from fastapi import FastAPI, HTTPException, status, Depends
-from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
-from sqlalchemy.orm import Session
-from sqlalchemy import text
-from passlib.context import CryptContext
-import jwt
-from typing import List
-from auth import verify_password, create_access_token, SECRET_KEY, ALGORITHM
-from database import SessionLocal, engine
-import models
-from models import User, Skill
-from schemas import UserCreate, SkillResponse, UserProfileUpdate
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi import FastAPI, HTTPException, status, Depends, WebSocket, WebSocketDisconnect
-
 import os
+
+import jwt
 from dotenv import load_dotenv
+from fastapi import FastAPI, HTTPException, status, Depends, WebSocket, WebSocketDisconnect
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
+from sqlalchemy import or_, text
+from sqlalchemy.orm import Session
+from typing import List
+
+import models
+from auth import hash_password, verify_password, create_access_token, SECRET_KEY, ALGORITHM
+from database import SessionLocal, engine
+from models import User, Skill, Message
+from schemas import UserCreate, SkillResponse, UserProfileUpdate, MessageCreate, MessageResponse
 
 load_dotenv()
 
@@ -36,7 +32,6 @@ app.add_middleware(
 
 # Security configuration
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 # Database dependency function
 @app.on_event("startup")
@@ -98,7 +93,7 @@ def register_user(user: UserCreate, db: Session = Depends(get_db)):
         raise HTTPException(status_code=400, detail="Username already taken")
 
     # 3. If both checks pass, create the user
-    hashed_password = pwd_context.hash(user.password)
+    hashed_password = hash_password(user.password)
     new_user = User(
         username=user.username,
         email=user.email,

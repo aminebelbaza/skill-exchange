@@ -1,9 +1,7 @@
-import os
 from database import SessionLocal
 from models import User, Skill
-from passlib.context import CryptContext
+from auth import hash_password
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 def seed_test_user():
     db = SessionLocal()
@@ -12,7 +10,7 @@ def seed_test_user():
         jane = db.query(User).filter(User.username == "Jane").first()
         if not jane:
             # Create Jane
-            hashed_password = pwd_context.hash("password123")
+            hashed_password = hash_password("password123")
             jane = User(
                 username="Jane",
                 email="jane@example.com",

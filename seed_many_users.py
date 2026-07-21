@@ -1,10 +1,8 @@
-import os
 import random
+
 from database import SessionLocal
 from models import User, Skill
-from passlib.context import CryptContext
-
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+from auth import hash_password
 
 def seed_many_users():
     db = SessionLocal()
@@ -26,7 +24,7 @@ def seed_many_users():
 
         print(f"Adding {len(names)} test users...")
 
-        hashed_password = pwd_context.hash("password123")
+        hashed_password = hash_password("password123")
 
         added_count = 0
         for name in names:
